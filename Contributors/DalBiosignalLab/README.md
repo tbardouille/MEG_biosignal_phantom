@@ -133,17 +133,74 @@ Where current is inferred from a voltage measurement across a known resistor, us
 
 ### 1.6 Prepare and document the phantom cable
 
-
-
-On each board's junction cable, grey is defined as a 
-
-The notes describe a connecting wire assembly and identify grey as channel 1 and brown as channel 8 for individual boards. They also refer to a conductor written as “pick” for “output/ground”; the intended colour and electrical function are ambiguous and must be checked physically.
-
-An eight-channel DAC needs documented output and return connections. The phrase “8 pin wire” in the notes is insufficient to define the full connector pinout. Do not assume that colour alone identifies polarity, ground, or a return connection.
+Each shield has an 8-conductor output cable. Grey is defined as the input/source while the coloured wire is defined as output/ground. The intended colour and electrical function are ambiguous and must be checked physically to ensure accurate connection.
 
 <img width="594" height="406" alt="cable-connected" src="https://github.com/user-attachments/assets/90e5f784-f2c8-4737-ba9d-95e033fa03a2" />
 
-*Cable connection photographed during the build. Connector orientation and pin assignments still require a written pinout.*
+*Cable connection photographed during the build.*
+
+**Add channel orientation and pin assignment map**
+
+## 2. Phantom Frame and Custom PCBs
+
+The phantom frame design files can be found here for 3D printing: https://github.com/tbardouille/MEG_biosignal_phantom/tree/main/Contributors/DalBiosignalLab/3dmodels
+
+The gerber files for the custom current-dipole and HPI PCBs can be found here for ordering: https://github.com/tbardouille/MEG_biosignal_phantom/tree/main/Contributors/Karolinska
+
+Once all parts are received, assemble to ensure accuracy in components.
+
+<img width="296" height="510" alt="Screenshot 2026-09-29 at 1 12 35 PM" src="https://github.com/user-attachments/assets/2870f3c3-57f5-4823-8ed7-2152dd06af30" />
+*Current-dipole and HPI PCBs assembled inside the 3D printed frame.*
+
+## 3. Connecting the Drivers to the Phantom PCBs
+
+The Phantom v3 consists of eight custom PCBs, four current-dipole PCBS and four HPI PCBs. Each current-dipole PCB holds three current dipoles. Therefore, there are 16 total connections to be made between the driver and the phantom PCBs. 
+
+Thin 33 AWG wire is used for the phantom v3 PCB connections, with a junction board connecting the driver ribbon cable to the phantom PCB wire. The following steps provide details pertient to creating the required wiring and connections between the phantom PCBs, junction board, and driver ribbon cable. 
+
+### 3.1 Materials and equipment
+- 33 AWG magnet wire
+- Masking tape and a pen for labelling wires
+- Power drill (for twisting wire)
+- Fine sandpaper or a blade (for removing wire insulation)
+- **Add other required parts**
+
+### 3.2 Soldering and twisting PCB wires (add pictures)
+Each source requires an outgoing and return wire of equal length. For this build, our junction box sits 2 m from the sensors and therefore each pair uses 4 m of wire. We found it is easier for construction to begin with soldering, then move to twisting each wire pair.
+
+Make sure to remove the current-dipole PCBs from the phantom frame for soldering and twisting. HPI PCBs can remain in the phantom frame for soldering and twisting.
+
+Make one wire for a source and solder it to the PCB:
+1. Measure and cut the wire from the spool.
+2. Fold the wire in half
+3. Remove the insulation from the last few millimetres of each wire end by scraping gently with fine sandpaper or a blade.
+4. Solder one end of the wire to the dipoles IN pad and the other to the dipoles OUT pad.
+    - Make sure to lay the end of the wire against the pad and ensure the wire aligns with the printed PCB wire.
+    - For the HPIs, insert and solder the wire in the open IN and OUT holes. 
+
+Complete the above steps for a single source and then continue with the steps below before moving to the next source.
+
+The outgoing and return wires of each source carry equal and opposite currents, so twisting them together makes their magnetic fields largely cancel which greatly reduces their contribution to the current dipole measurements. At this point, you should have a single long wire that is soldered to the IN port of a source at one end and to the OUT port at the opposite end. This means the PCB is at once of the wire while a loop is at the other end. The current-dipole sources require that the soldered junction wire completes the triangle created by the PCB wiring. Follow the steps below to ensure accurate twisting of the wire. The HPI PCBs do not require this and should be twisted as close to the PCB as possible.
+
+Twist the pair of wires soldered in the step above:
+1. If building alone, clamp a drill to the table so you can pull against it to make the wire taut while twisting. If building with others, have someone hold the drill, this method is much easier.
+2. Pinch the wire loop end in the drill chuck, tightening it so the drill holds the end of the wire. Make sure both halves are the same length and adjust if needed (this will present as slack on one wire while the other is taut). Also ensure that there are no twists in the wire between the drill and the PCB end.
+3. Manually twist the PCB end of the wire such that the position of the twist creates a point that completes the triangle on the PCB. This point will likely be at the very edge or off the surface of the PCB. If building with someone, have them pinch the twisted wire, tape may suffice if building alone but this is untested.
+4. Pull the wire taut from the drill end, not too hard as the wire can snap.
+5. Turn the drill on and ensure it is rotating in the same direction as the initial manual twist.
+6. Twist until the two wires and very finely twisted together. The wire can snap if twisted too far, the goal is to get as close to that point as possible without snapping the wire. Judgement on tightnes can be made by the size of the bumps on the wire, this may take several attempts to get right.
+7. Release the wire from the drill chuck. Be cautious, the wire will fly around and unravel slightly as it releases some stored tension. This is necessary to avoid damaging the wire through redistriubtion of the stored tension, but the tight twist should remain intact.
+8. Tape both ends of the wire to ensure the wire stays twisted and label with the corresponding source number on the loop end. Add the same label to the PCB with a small piece of tape and cut the wire loop to create two wire ends.
+    - Source tape labelling for the HPIs can be put on the phantom frame.
+    - Correct source labelling is important for connecting purposes in the next section.
+
+Repeat this process for each of the 16 sources, doing each PCB one at a time. Once a single PCB is complete, run the three twisted wire pairs through the hole in the centre of the phantom frame, resecure the PCB in place, and move on to the next PCB. Once the HPI PCB wires are twisted, cut, and labelled they should be folded under and taped into the grooves on the bottom of the phantom frame to meet the current-dipole wires coming out of the middle hole of the phantom frame.
+
+### 3.3 Connecting the phantom PCBs to the junction board
+
+
+
+
 
 ### 7. Connect the phantom and prepare for MEG use
 
@@ -152,46 +209,6 @@ An eight-channel DAC needs documented output and return connections. The phrase 
 3. Connect the phantom and perform a bench check of each connected source using suitable electrical measurements.
 4. Confirm the startup, idle, and shutdown output behaviour of the selected firmware before placing the phantom in the MEG setup.
 5. Keep the driver electronics outside the magnetic shield. The previous phantom manual specifies placing the junction at least 1 m from the sensor array; use this as inherited setup guidance and confirm the cable routing and separation for the v3 experiment.
-
-## 2. Phantom frame and custom PCBs
-
-The phantom frame can be built, and current-dipole and HPI PCBs can be ordered using the links below.
-
-Phantom Frame: https://github.com/tbardouille/MEG_biosignal_phantom/tree/main/Contributors/DalBiosignalLab/3dmodels
-
-Current dipole PCBs and HPI: https://github.com/tbardouille/MEG_biosignal_phantom/tree/main/Contributors/Karolinska
-
-<img width="296" height="510" alt="Screenshot 2026-09-29 at 1 12 35 PM" src="https://github.com/user-attachments/assets/2870f3c3-57f5-4823-8ed7-2152dd06af30" />
-
-Once these parts are received and assembled, we move on to making the connection between the frame and drivers. 
-
-**Key Note:** The V3 frame and PCBs are designed such that one should start making connections at the current-dipole and HPI PCBs first, and then move towards the connections at the drivers. *The pipeline for connecting the wire is that you solder the wires to the quarter-board PCBs before butting them in the frame, then pass the wires through the frame and slide the PCBs in. Once all the wires are out, start twisting them.*
-
-The earlier manual cites Oyama et al. (2015), Oyama et al. (2019), Hämäläinen et al. (1993), and Bardouille et al., *Sensors* (2024) for the dry-phantom background and earlier prototype work. Those references provide context. Only photographs presented as the lab's build or test setup are included here.
-
-## 3. Connecting the Drivers to the Phantom PCBs
-
-The Phantom v3 consists of eight custom PCBs, four current-dipole PCBS and four HPI PCBs. Each current-dipole PCB holds three current dipoles. Therefore, there are 16 total connections to be made between the driver and the phantom PCBs. 
-
-Thin 33 AWG wire is used for the phantom v3 PCB connections, with a junction board connecting the driver ribbon cable to the phantom PCB wire. The following steps provide details pertient to creating the required wiring and connections between the phantom PCBs, junction board, and driver ribbon cable. 
-
-### 1. Twisting current carrying wires
-
-In order to eliminate magnetic signal generated by the driver wires that may interfere with the current-dipole measurements, delivery and ground wires must be wound together. The steps below outline the steps necessary to create the current carrying wires for each of the 16 connections:
-
-For each set of wires:
-1. Measure and cut the necessary length of 33 AWG magnet wire (e.g. the junction in our case sits 2 m away from the sensors, therefore 4 m of wire is necessary to make one set of twisted wire).
-2. Fold the wire in half.
-3. Apply tape 10 cm away from the looped end of the wire.
-4. Mount a power drill to a table so you can turn it on and pull on the wire without it falling, or have another person hold the drill.
-5. Take the cut end of the wires and pinch them in the chuck of the power drill. Ensure both sides are the same length (retape if not) and that there are no twists in the wires between the cut end and the loop end.
-7. Hold the loop end of the wire, apply light tension such that the wire is taut, and turn the drill on (in either direction). This will cause the wires to begin to twist together.
-8. Twist the wires until they are tightly wound together (judgement on tightness can be made by the size of the bumps of the wire, this may take several attempts to get right (add picture?)).
-9. Once the wires are sufficiently twisted, disconnect them from the drill and allow the wire to fall. The built up tension will release and the wires will stay wound together and allowed to move freely without redistribution of the tension that could damage the wire.
-10. Unwind and tape 10 cm away from the disconnected end of the twisted wire. Cut other still connected end of the wire.
-11. You now should have two pieces of wire twisted together. Make sure to label each end of the wire with the same number corresponding to a dipole, this is important for connecting purposes in the nect sections
-
-### 2. Soldering twisted wires to PCBs
 
 
 
