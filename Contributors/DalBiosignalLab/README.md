@@ -4,92 +4,113 @@ meta:
     topic: MEG Dry Phantom
 ---
 
-
 # MEG Biosignal Phantom v3 Build Guide
 
-This guide documents the assembly and initial bench testing of the MEG Biosignal Phantom v3 in the Dalhousie Biosignal Laboratory. The build uses an Arduino Uno R3 and three Donders current-driver shields, each containing an eight-channel DAC7578 module. The assembled system provides up to 24 driver channels; the number of connected phantom sources depends on the head and cable configuration.
+This guide documents the steps necessary to assemble the MEG Biosignal Phantom v3 and outlines the initial bench testing in the Dalhousie Biosignal Laboratory.
 
-The Phantom assembly has three main components. 
-#### 1. Building the driver using custom PCBs to generate sinusoidal current matching the characteristics of brain signals.
-#### 2. Creating the phantom frame using a 3-D printer and getting custom PCBs that are designed to work with the frame. 
-#### 3. Connecting the driver to the phantom PCBs using non-magnetic insulated copper wire. 
+The phantom is a "dry phantom" which is designed based on the principles described in publications by Oyama (2015, 2019) and in Hämäläinen's review (1993). Validation of the earlier "free-wire" prototype is described in Bardouille et al., *Sensors* (2024). The first PCB version of this phantom is documented in phantomVersion1/Build Instructions.
+
+This design consists of 16 sources in total on 8 seperate printed circuit boards (PCBs). Four of the PCBs hold the current-dipole sources (3 sources per PCB), while the remaining four PCBs hold a single head position indicator (HPI) source each. 
+
+## Contents
+- Overview
+- Part 1: Building the driver
+- Part 2: Phantom frame and custom PCBs
+- Part 3: Connecting the driver to the phantom PCBs
+- References
+
+## Overview
+The phantom has two types of sources:
+- **Current dipoles:** Short, straight wire segments on the current-dipole PCBs. Current runs along one long edge of a narrow triangle, across the short edge (the wire segment), and back along the other long edge. The fields from the two long edges largely cancel because their currents are anti-parallel, leaving only the field from the short segment.
+- **HPI coils:** Small loops on the HPI PCBs, modelled as magnetic dipoles. Localizing the four HPI coils gives the transform between the helmet and phantom coordinate frames. 
+
+| **PCB Type** | **Quantity** | **Sources**|
+| --- | --- | --- |
+| Current dipole PCB | 4 | 3 dipoles each, 12 total |
+| HPI PCB | 4 | 1 coils each, 4 total |
+| **Total Sources** | | **16** |
+
+The build has three main parts:
+1. **The driver:** An Arduino Uno R3 with three stacked Donders current-driver shields. Each shield holds one 8-channel DAC7578 module. The driver generates sinusoidal currents with characteristics that may be specified.
+2. **The phantom frame and PCBs:** A 3D printed frame that holds the current-dipole and HPI PCBs.
+3. **The wiring:** Twisted pairs of non-magnetic wire from each phantom PCB to a junction board, and a cable from the junction board to the driver.
 
 ## 1. Building the Driver
-### 1. Design files and materials
+### 1.1 Design files and materials
 
-Use the [Donders contribution directory](https://github.com/tbardouille/MEG_biosignal_phantom/tree/main/Contributors/Donders) for the current-driver design and parts information. Record the exact design revision or Git commit used for each build.
+Use the [Donders contribution directory](https://github.com/tbardouille/MEG_biosignal_phantom/tree/main/Contributors/Donders) for the current-driver design, gerber files, and parts list. **Record the exact design revision or Git commit used for each build.**
 
-| Item | Quantity for this build | Notes |
+| Item | Quantity | Notes |
 | --- | --- | --- |
-| Arduino Uno R3 | 1 | Controller used in the build notes |
+| Arduino Uno R3 | 1 | Controller |
 | Donders Arduino current-driver PCB v1.1 | 3 | Confirm the revision printed on each PCB |
-| Adafruit DAC7578 eight-channel breakout | 3 | One module per shield |
+| Adafruit DAC7578 8-channel breakout | 3 | One module per shield |
 | Shield components and stacking headers | As specified by the v1.1 design | Follow the design-specific parts list and schematic |
 | Phantom frame and current-dipole PCBs | As specified by the head design | Already assembled at the start of this work |
-| Connecting cable and phantom-side connections | As required | Exact connector types and pinout: **to confirm** |
-| USB cable and computer | 1 each | For firmware upload and serial output |
+| USB cable and computer | 1 each | Firmware upload and serial output |
 | Soldering equipment and inspection tools | As required | Include a multimeter for continuity checks |
 | Oscilloscope and suitable test load | As required | For checking output waveforms and current |
 
 Do not substitute the component list from the previous relay-based phantom driver. This build uses DAC7578 shields.
+
 <img width="914" height="514" alt="assembled-shields" src="https://github.com/user-attachments/assets/e58be182-5a72-474a-aeb9-49e6dfb0983a" />
 
-Once you get all the components of the driver, perform a dry fit and make sure that everything is assembled similar to the shield above, however please follow the next steps before soldering.
+*Assembled current-driver shields*
 
-### 2. Configure the DAC addresses before mounting the modules
+Once you get all the components of the driver, dry fit one shield and compare it to the photo above to ensure accurate assembly. Please follow the next steps before soldering.
 
-Each shield shares the Arduino's I²C bus. Each DAC7578 must have a different address so the firmware can address the shields independently.
+### 1.2 Set the DAC addresses before mounting the modules
 
-The AD0 solder jumper is on the underside of the Adafruit DAC7578 breakout. Configure it **before** soldering the module onto the driver PCB, while the underside remains accessible.
+All shield's share the Arduino's I²C bus. Each DAC7578 needs a different address so the firmware can communicate with each shield independently. 
+
+The AD0 solder jumper is on the underside of the Adafruit DAC7578 breakout. Configure it **before** soldering the module to the shield, while the underside is still accessible.
 
 | AD0 configuration | I²C address |
 | --- | --- |
-| Leave all three jumper pads unbridged | `0x4C` |
-| Bridge the centre pad to the GND pad | `0x48` |
-| Bridge the centre pad to the VCC pad | `0x4A` |
+| All three jumper pads left open | `0x4C` |
+| Centre pad bridged to GND pad | `0x48` |
+| Centre pad bridged to VCC pad | `0x4A` |
 
 The [Adafruit address-jumper instructions](https://learn.adafruit.com/adafruit-dac7578-8-x-channel-12-bit-i2c-dac?view=all#i2c-address-jumper-3193263) describe centre-to-left as GND and centre-to-right as VCC. Use the orientation shown in that guide; left and right change when the board is rotated.
 
-1. Allocate one of the three addresses to each shield.
-2. Label each shield with a physical board identifier and its address.
-3. Make the required solder bridge on each module. Do not bridge the centre pad to both outer pads.
+1. Assign one address to each shield.
+2. Label each shield with a board number and its address (e.g. "Board 1 - 0x48").
+3. Make the solder bridge on each module. Do not bridge the centre pad to both outer pads.
 4. Inspect the jumper for unintended bridges.
 
-**Lesson from this build:** 
-#### 1. The first two shields initially used the same default address. The firmware reported them as one device, and the outputs showed the same current and frequency response. The address jumper was difficult to access after assembly, requiring rework. Configure unique addresses first to avoid this problem.
-#### 2. Keep the resistor pins after soldering long enough for an alligator clip (for setting the resistors).
-
-### 3. Assemble the current-driver shields
+### 1.3 Assemble the current-driver shields
 
 1. Lay out the components for one shield and check them against the v1.1 parts list.
 2. Identify component positions and orientations from the schematic and PCB markings. Confirm resistor values against the design; they are not specified in the rough notes.
-3. Configure and label the DAC address as described above.
+3. Configure and label the DAC address as described in step 1.2.
 4. Fit the headers, connectors, and circuit components according to the v1.1 assembly design. Check header alignment before completing all solder joints.
 5. Install the DAC7578 module in the correct orientation.
 6. Inspect all joints for bridges, poor wetting, and loose connections.
 7. With power disconnected, check for unintended shorts between supply and ground. Check the output connections against the schematic.
 8. Repeat for the remaining shields.
 
+Note: Ensure the resistor pins are long enough for an alligator clip after soldering to make setting the resistors easier.
+
 Soldering guidance for the original lab build was provided by Jon, the engineering expert consulted during assembly. Seek experienced help if the board layout or module orientation is unclear.
 
-### 4. Install the Arduino firmware
+### 1.4 Install the Arduino firmware
 
 Use the [uno_dac7578 firmware directory](https://github.com/robertoostenveld/arduino/tree/main/uno_dac7578) for the Uno-based system. The developer correspondence in the notes states that this firmware supports Uno or Leonardo boards and automatically detects one, two, or three shields.
 
 The `rp2040_dac7578` sketch belongs to the earlier RP2040-based controller and was not the firmware selected for this build.
 
-1. Obtain the complete `uno_dac7578` sketch folder, including its accompanying source and header files.
+1. Get the complete `uno_dac7578` sketch folder, including its accompanying source and header files.
 2. Open `uno_dac7578.ino` in the Arduino IDE.
-3. Install the dependencies required by the selected firmware revision. The build notes identify **Ticker** and the **DAC7578 library** as compilation dependencies. The notes link Ticker to [sstaub/Ticker](https://github.com/sstaub/Ticker). Confirm the exact DAC7578 library from the firmware includes or documentation before installing it; an unrelated library with a similar name may expose a different API.
+3. Install the dependencies required by the selected firmware revision. The build notes identify **Ticker** ([sstaub/Ticker](https://github.com/sstaub/Ticker)) and the **DAC7578 library** as compilation dependencies. Confirm the exact DAC7578 library from the firmware or documentation before installing it; an unrelated library with a similar name may expose a different API.
 4. Select **Arduino Uno** and the connected serial port.
 5. Compile the sketch and resolve any missing-library errors.
 6. Upload the firmware to the Arduino.
 7. Open the Serial Monitor using the baud rate defined in the sketch.
 8. Record the firmware commit, IDE version, library versions, and serial startup output.
 
-### 5. Test the shields individually and as a stack
+### 1.5 Test the shields individually, then as a stack
 
-The following sequence is a recommended verification procedure. The source notes show bench testing, but do not record a complete test dataset or acceptance tolerances.
+The following sequence is a recommended verification procedure.
 
 1. Disconnect power before fitting or removing a shield.
 2. Connect one shield and check that the firmware detects its expected address. If necessary, use an I²C scanner to verify the address, then restore the driver firmware.
@@ -110,7 +131,11 @@ Where current is inferred from a voltage measurement across a known resistor, us
 
 *The build entry dated 22 September 2026 identifies the top shield as Board 3 and refers to testing its eighth channel.*
 
-### 6. Prepare and document the phantom cable
+### 1.6 Prepare and document the phantom cable
+
+
+
+On each board's junction cable, grey is defined as a 
 
 The notes describe a connecting wire assembly and identify grey as channel 1 and brown as channel 8 for individual boards. They also refer to a conductor written as “pick” for “output/ground”; the intended colour and electrical function are ambiguous and must be checked physically.
 
