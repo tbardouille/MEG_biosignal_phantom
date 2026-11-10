@@ -194,11 +194,13 @@ Twist the pair of wires soldered in the step above:
     - Source tape labelling for the HPIs can be put on the phantom frame.
     - Correct source labelling is important for connecting purposes in the next section.
 
-Repeat this process for each of the 16 sources, doing each PCB one at a time. Once a single PCB is complete, run the three twisted wire pairs through the hole in the centre of the phantom frame, resecure the PCB in place, and move on to the next PCB. Once the HPI PCB wires are twisted, cut, and labelled they should be folded under and taped into the grooves on the bottom of the phantom frame to meet the current-dipole wires coming out of the middle hole of the phantom frame.
+Repeat this process for each of the 16 sources, doing each PCB one at a time. Once a single PCB is complete, run the three twisted wire pairs through the hole in the centre of the phantom frame, resecure the PCB in place, and move on to the next PCB. Once the HPI PCB wires are twisted, cut, and labelled they should be folded under and taped into the grooves on the bottom of the phantom frame to meet the current-dipole wires coming out of the middle hole of the phantom frame. There should now be 16 twisted wires collected around the bottom of the phantom frame.
 
 ### 3.3 Connecting the phantom PCBs to the junction board
 
+The junction board works to connect the twisted pair of wires for each source to the ribbon cable from the driver. The junction box must sit sufficiently far away from the sensors as to not create interference in the recorded signals. In our setup, the junction board sits at the entrance to our shield which is about 2 m from the sensors. 
 
+**(Add information such as parts used, source number to pin number, the connecting mechanism)**
 
 
 
