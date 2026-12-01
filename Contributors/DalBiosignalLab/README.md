@@ -246,7 +246,7 @@ Have one person continue to pinch the PCB end of the wire and hold it firmly. Th
 
 *Twisted wire pair held in place on the PCB with scotch tape*
 
-After fully twisting the wires together, make sure to remove the looped wire end from the chuck before relaxing the wires. If you relax the wires first, then the tension can be redistributed and ruin the wire which may force you to restart. Use caution when releasing the wire from the drill chuck, it will fly around due to built up tension. It will fly around momentarily, releasing the tension but keeping its twisted shape. You may then cut the looped end of the wire and tape it so that the wires do not become untwisted. Make sure to also label the wire and ECD with the same numbering so you know which wire end corresponds to which source. 
+After fully twisting the wires together, make sure to remove the looped wire end from the chuck before relaxing the wires. If you relax the wires first, then the tension can be redistributed and ruin the wire which may force you to restart. Use caution when releasing the wire from the drill chuck, it will fly around due to built up tension. It will fly around momentarily, releasing the tension but keeping its twisted shape. You may then cut the looped end of the wire and tape it so that the wires do not become untwisted. Make sure to label the wire and ECD with the same numbering so you know which wire end corresponds to which source. 
 
 <img width="425" height="469" alt="Screenshot 2026-12-01 at 11 40 56 AM" src="https://github.com/user-attachments/assets/ddb0dc11-a403-4841-a7d8-497902eeddd4" />
 
@@ -254,11 +254,30 @@ After fully twisting the wires together, make sure to remove the looped wire end
 
 Repeat this process for the other two sources on the same PCB.
 
+Once all three ECD sources are wired the PCB can be installed in the phantom frame. 
 
+Choose any of the ECD PCB slots on the phantom frame.
 
+<img width="501" height="620" alt="Screenshot 2026-12-01 at 11 45 23 AM" src="https://github.com/user-attachments/assets/c7486ffb-c077-4836-b6d1-999d84224c58" />
 
+*Phantom frame ECD PCB slot.*
+
+Insert the labelled wire ends of the three sources into the slot first, working to push them through the bottom hole. 
+
+<img width="525" height="650" alt="Screenshot 2026-12-01 at 11 47 05 AM" src="https://github.com/user-attachments/assets/b83e2e7e-3e18-4bf9-bc23-3addb177818a" />
+<img width="525" height="557" alt="Screenshot 2026-12-01 at 11 47 51 AM" src="https://github.com/user-attachments/assets/2fb9eeb7-76c7-422b-a636-d0d313abc3a2" />
+
+*The labelled wire ends of each ECD source are inserted in the ECD PCB slot in the phantom frame (top) and guided out through the hole in the bottom of the frame (bottom).*
 
 #### 2.2.3 HPI PCB Wiring
+
+
+
+
+
+
+
+
 
 ## 3. Connecting the Drivers to the Phantom PCBs
 
