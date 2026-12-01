@@ -228,7 +228,14 @@ Note that ideally the tip of the triangle or manual twist is positioned where th
 
 *Manual wire twist at the edge of the PCB completing the ECD wire triangle.*
 
+We need to ensure that the magnetic field produced by the current carried within the wires before the PCB is removed as to not interfere with the ECD signal. To do this we twist the two wire pairs together for a single ECD source. This process was developed to be completed by two people. 
 
+Have one person pinch the manually twisted end of the wire on the edge of the PCB. We also installed a small piece of scotch tape so that the wire on the PCB (aka the triangle tip) would not move during twisting. Pull the wire taut and ensure there are no additional twists or bends in the two wires. Insert the wire looped end into the chuck of a drill.
+
+<img width="522" height="433" alt="Screenshot 2026-12-01 at 11 27 17 AM" src="https://github.com/user-attachments/assets/b79b729d-681b-4998-9ee7-8aa7c377f2b5" />
+<img width="522" height="433" alt="Screenshot 2026-12-01 at 11 27 35 AM" src="https://github.com/user-attachments/assets/44339496-d0f6-4d86-a4a0-ce85a26a6ea5" />
+
+*Looped wire end before inserting into drill chuck (top) and after installing into drill chuck (bottom).*
 
 
 
