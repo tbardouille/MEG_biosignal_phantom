@@ -153,12 +153,14 @@ The gerber files for the custom ECD and HPI PCBs can be found here for ordering:
 The 3D printable phantom frame comes with 5 components. These components include the body of the phantom frame as well as 4 PCB mount holders that keep the PCBs in place when installed in the frame body.
 
 <img width="1113" height="682" alt="Screenshot 2026-12-01 at 9 49 23 AM" src="https://github.com/user-attachments/assets/5db38c5d-3e3c-4b1c-9450-c087f9c07e0e" />
+
 *Components of 3D printed phantom frame. One phantom frame body and four PCB mount holders.*
 
 The PCBs will arrive with connection edges that were necessary during fabrication. It is imperitive that these edges be filed smooth in order for all PCBs to fit in the phantom frame. This must be done for both the HPI and ECD PCBs.
 
 <img width="476" height="665" alt="Screenshot 2026-12-01 at 9 55 23 AM" src="https://github.com/user-attachments/assets/b1563a36-950d-4334-9b5a-8cdc361bf62f" />
 <img width="476" height="665" alt="Screenshot 2026-12-01 at 9 55 38 AM" src="https://github.com/user-attachments/assets/f24d81cf-2438-4eaf-9d16-f70acfa68d76" />
+
 *HPI coil PCB when received (left) and after filing the edges (right). Ensure that the file you use was not previously used on metal, as microscopic metal fragments can remain on the PCB.*
 
 Each ECD PCB takes two M4*20 bolts and each HPI PCB takes one M2*6 bolt. Ensure that the bolts you buy are made of nylon and come with nuts. 
@@ -172,6 +174,7 @@ The full list of components for the phantom frame include:
 - 4 M2*6 nylon bolts and nuts
 
 <img width="791" height="689" alt="Screenshot 2026-12-01 at 10 06 40 AM" src="https://github.com/user-attachments/assets/253d8883-af4d-47c0-a7d9-45d04f9954a0" />
+
 *All components necessary for phantom frame assembly.*
 
 ## 2.2 Phantom Frame Assembly
