@@ -163,7 +163,7 @@ The PCBs will arrive with connection edges that were necessary during fabricatio
 
 *HPI coil PCB when received (left) and after filing the edges (right). Ensure that the file you use was not previously used on metal, as microscopic metal fragments can remain on the PCB.*
 
-Each ECD PCB takes two M4*20 bolts and each HPI PCB takes one M2*6 bolt. Ensure that the bolts you buy are made of nylon and come with nuts. 
+Each ECD PCB takes two M4x20 bolts and each HPI PCB takes one M2x6 bolt. Ensure that the bolts you buy are made of nylon and come with nuts. 
 
 The full list of components for the phantom frame include:
 - 1 Phantom frame body
