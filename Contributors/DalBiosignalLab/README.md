@@ -16,8 +16,7 @@ This design consists of 16 sources in total on 8 seperate printed circuit boards
 - Overview
 - Part 1: Building the driver
 - Part 2: Phantom frame and custom PCB Assembly
-- Part 3: Connecting the driver to the phantom PCBs
-- Part 4: Data collection and analysis
+- Part 3: Data collection and analysis
 - References
 
 ## Overview
@@ -31,10 +30,9 @@ The phantom has two types of sources:
 | HPI PCB | 4 | 1 coils each, 4 total |
 | **Total Sources** | | **16** |
 
-The build has three main parts:
+The build has two main parts:
 1. **The driver:** An Arduino Uno R3 with three stacked Donders current-driver shields. Each shield holds one 8-channel DAC7578 module. The driver generates sinusoidal currents with characteristics that may be specified.
-2. **The phantom frame and PCBs:** A 3D printed frame that holds the ECD and HPI PCBs.
-3. **The wiring:** Twisted pairs of non-magnetic wire from each phantom PCB to a male-end ribbon cable connector, and a ribbon cable from the PCB wire to the driver.
+2. **The phantom frame, PCBs, and wiring:** A 3D printed frame that holds the ECD and HPI PCBs are connected to the drivers via twisted pairs of non-magnetic wire. These wires connect each PCB source to a male-end ribbon cable connector which connects to the ribbon cable which is attached to the drivers.
 
 ## 1. Building the Driver
 ### 1.1 Design files and materials
@@ -220,7 +218,18 @@ Lay a single wire end on an ECD soldering point. Solder in place and repeat for 
 <img width="526" height="548" alt="Screenshot 2026-12-01 at 10 55 46 AM" src="https://github.com/user-attachments/assets/89058f06-935b-4da9-86d1-88bae849b5a7" />
 <img width="526" height="548" alt="Screenshot 2026-12-01 at 10 56 47 AM" src="https://github.com/user-attachments/assets/70a150ac-9aa0-43d2-a931-abb8848beee1" />
 
-*Wire end held over the ECD soldering point before soldering (left) and after both ends are soldered to the board (right).*
+*Wire end held over the ECD soldering point before soldering (top) and after both ends are soldered to the board (bottom).*
+
+To ensure that the magnetic fields from the long sides of the ECD PCB triangles maximally cancel we must accurately complete the triangle tip with the soldered wire. This can be done approximately by creating an initial manual twist in the wires at the edge of the PCB board. 
+
+Note that ideally the tip of the triangle or manual twist is positioned where the tip of the PCB would be if it extended fully out. We had some difficulty with this given the next steps, therefore we simply created the tip at the edge of the PCB as an approximation. Future versions of the phantom build will look at simplifying this process.
+
+<img width="480" height="340" alt="Screenshot 2026-12-01 at 11 15 17 AM" src="https://github.com/user-attachments/assets/13d2fd4a-5330-40b7-af01-13b6b5772848" />
+
+*Manual wire twist at the edge of the PCB completing the ECD wire triangle.*
+
+
+
 
 
 
