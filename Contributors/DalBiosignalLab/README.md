@@ -17,6 +17,7 @@ This design consists of 16 sources in total on 8 seperate printed circuit boards
 - Part 1: Building the driver
 - Part 2: Phantom frame and custom PCBs
 - Part 3: Connecting the driver to the phantom PCBs
+- Part 4: Data collection and analysis
 - References
 
 ## Overview
@@ -33,7 +34,7 @@ The phantom has two types of sources:
 The build has three main parts:
 1. **The driver:** An Arduino Uno R3 with three stacked Donders current-driver shields. Each shield holds one 8-channel DAC7578 module. The driver generates sinusoidal currents with characteristics that may be specified.
 2. **The phantom frame and PCBs:** A 3D printed frame that holds the current-dipole and HPI PCBs.
-3. **The wiring:** Twisted pairs of non-magnetic wire from each phantom PCB to a junction board, and a cable from the junction board to the driver.
+3. **The wiring:** Twisted pairs of non-magnetic wire from each phantom PCB to a male-end ribbon cable connector, and a ribbon cable from the PCB wire to the driver.
 
 ## 1. Building the Driver
 ### 1.1 Design files and materials
@@ -147,7 +148,7 @@ The phantom frame design files can be found here for 3D printing: https://github
 
 The gerber files for the custom current-dipole and HPI PCBs can be found here for ordering: https://github.com/tbardouille/MEG_biosignal_phantom/tree/main/Contributors/Karolinska
 
-Once all parts are received, assemble to ensure accuracy in components.
+Once all parts are received, assemble to ensure accuracy in components. Note that the edges of the PCBs will likely need to be filed down for a smooth edge and fit in the phantom frame.
 
 <img width="296" height="510" alt="Screenshot 2026-09-29 at 1 12 35 PM" src="https://github.com/user-attachments/assets/2870f3c3-57f5-4823-8ed7-2152dd06af30" />
 *Current-dipole and HPI PCBs assembled inside the 3D printed frame.*
@@ -156,7 +157,7 @@ Once all parts are received, assemble to ensure accuracy in components.
 
 The Phantom v3 consists of eight custom PCBs, four current-dipole PCBS and four HPI PCBs. Each current-dipole PCB holds three current dipoles. Therefore, there are 16 total connections to be made between the driver and the phantom PCBs. 
 
-Thin 33 AWG wire is used for the phantom v3 PCB connections, with a junction board connecting the driver ribbon cable to the phantom PCB wire. The following steps provide details pertient to creating the required wiring and connections between the phantom PCBs, junction board, and driver ribbon cable. 
+Thin 33 AWG wire is used for the phantom v3 PCB connections, where the wire was soldered directly to the pins of the male-end ribbon cable connector which connects the driver ribbon cable to the phantom PCB wire. The following steps provide details pertient to creating the required wiring and connections between the phantom PCBs and driver ribbon cable. 
 
 ### 3.1 Materials and equipment
 - 33 AWG magnet wire
