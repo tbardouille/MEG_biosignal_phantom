@@ -170,14 +170,38 @@ The full list of components for the phantom frame include:
 - 4 Phantom frame ECD PCB mount holders
 - 4 ECD PCBs
 - 4 HPI PCBs
-- 8 M4*20 nylon bolts and nuts
-- 4 M2*6 nylon bolts and nuts
+- 8 M4x20 nylon bolts and nuts
+- 4 M2x6 nylon bolts and nuts
 
 <img width="791" height="689" alt="Screenshot 2026-12-01 at 10 06 40 AM" src="https://github.com/user-attachments/assets/253d8883-af4d-47c0-a7d9-45d04f9954a0" />
 
 *All components necessary for phantom frame assembly.*
 
-## 2.2 Phantom Frame Assembly
+## 2.2 HPI PCB Assembly
+
+The phantom frame body has four sets of three side mounts for the HPI PCBs.
+
+<img width="879" height="698" alt="Screenshot 2026-12-01 at 10 18 45 AM" src="https://github.com/user-attachments/assets/d3e79760-b0b4-47a7-8f67-bb245af90f02" />
+
+*Three HPI PCB side mounts.*
+
+Only one HPI PCB gets placed in each of the four sets, in the middle of the three mounts. In order to install the HPI PCB, you must first place an M2 nut into the back slit of the mount.
+
+<img width="518" height="529" alt="Screenshot 2026-12-01 at 10 21 00 AM" src="https://github.com/user-attachments/assets/7624484e-28f6-41da-9dd9-af68587d2dbc" />
+
+*M2 nut in the back slit of the centre HPI PCB mount.*
+
+The HPI PCB can then be placed in the mount, where the hole should align with the nut in the back slit.
+
+<img width="511" height="529" alt="Screenshot 2026-12-01 at 10 22 13 AM" src="https://github.com/user-attachments/assets/96ab81c7-1a3d-4595-9a91-18621cc17b7c" />
+
+*HPI PCB in centre side mount of the phantom frame body.*
+
+An M2x6 nylon bolt can then be inserted into the hole of the HPI PCB and screwed into the nut in the back, securing the HPI PCB in place.
+
+<img width="511" height="529" alt="Screenshot 2026-12-01 at 10 24 10 AM" src="https://github.com/user-attachments/assets/01d09ae6-b687-48f8-8948-8217db2798c1" />
+
+*HPI PCB screwed in place in the phantom frame body side mount.*
 
 ## 3. Connecting the Drivers to the Phantom PCBs
 
