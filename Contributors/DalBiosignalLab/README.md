@@ -165,7 +165,7 @@ Each ECD PCB takes two M4x20 bolts and each HPI PCB takes one M2x6 bolt. Ensure 
 
 The full list of components for the phantom frame include:
 - 1 Phantom frame body
-- 4 Phantom frame ECD PCB mount holders
+- 4 Phantom frame ECD PCB mounting piece
 - 4 ECD PCBs
 - 4 HPI PCBs
 - 8 M4x20 nylon bolts and nuts
@@ -268,6 +268,35 @@ Insert the labelled wire ends of the three sources into the slot first, working 
 <img width="525" height="557" alt="Screenshot 2026-12-01 at 11 47 51 AM" src="https://github.com/user-attachments/assets/2fb9eeb7-76c7-422b-a636-d0d313abc3a2" />
 
 *The labelled wire ends of each ECD source are inserted in the ECD PCB slot in the phantom frame (top) and guided out through the hole in the bottom of the frame (bottom).*
+
+Pull the three twisted wire pairs through the hole and guide the PCB into the slot. Make sure the side of the PCB with the engraved wires is facing the phantom frame such that the wires are hidden. It is a snug fit for the PCB and therefore some force may be needed to fit them in place.
+
+<img width="525" height="557" alt="Screenshot 2026-12-01 at 11 50 44 AM" src="https://github.com/user-attachments/assets/7f1ec2d8-8d99-4fb3-867d-1d0acbbe0396" />
+<img width="525" height="557" alt="Screenshot 2026-12-01 at 11 51 00 AM" src="https://github.com/user-attachments/assets/aa5b2650-ec34-4f26-b0d4-512943806ec9" />
+<img width="525" height="557" alt="Screenshot 2026-12-01 at 11 51 22 AM" src="https://github.com/user-attachments/assets/7c5731b6-c779-4c2a-91e5-678fa8bf0be7" />
+
+*Steps for inserting the ECD PCB in its slot on the phantom frame.*
+
+Once the PCB is snug in place, place two M4x20 nylon bolts through the two holes in the mounting piece. 
+
+<img width="525" height="557" alt="Screenshot 2026-12-01 at 11 54 06 AM" src="https://github.com/user-attachments/assets/17f9eba3-85ad-42d8-97fb-5bf705ea7349" />
+
+*ECD PCB mounting piece with two M4x20 nylon bolts.*
+
+There are two bolt holes on the other side of the ECD PCB slot, insert a single M4x20 nylon nut into each hole.
+
+<img width="525" height="599" alt="Screenshot 2026-12-01 at 11 56 02 AM" src="https://github.com/user-attachments/assets/128ae961-614f-4ecc-a958-e2d47b736cae" />
+<img width="525" height="599" alt="Screenshot 2026-12-01 at 11 56 17 AM" src="https://github.com/user-attachments/assets/35a31579-f703-4d05-8c48-bd61d166a1b5" />
+
+*Nylon nuts being inserted into holes for the PCB mounting piece.*
+
+Finally, attach the mounting piece to the PCB side of the slot and screw the nylon bolts into the nylong nuts on the other side.
+
+<img width="482" height="599" alt="Screenshot 2026-12-01 at 11 57 29 AM" src="https://github.com/user-attachments/assets/3e13f1cc-e83e-4d15-8403-7c908ec2ba0d" />
+
+*Final result of installing the completed ECD PCB into the phantom frame.*
+
+Repeat this entire process from the start of section 2.2.2 for the other three ECD PCBs.
 
 #### 2.2.3 HPI PCB Wiring
 
