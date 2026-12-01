@@ -10,19 +10,19 @@ This guide documents the steps necessary to assemble the MEG Biosignal Phantom v
 
 The phantom is a "dry phantom" which is designed based on the principles described in publications by Oyama (2015, 2019) and in Hämäläinen's review (1993). Validation of the earlier "free-wire" prototype is described in Bardouille et al., *Sensors* (2024). The first PCB version of this phantom is documented in phantomVersion1/Build Instructions.
 
-This design consists of 16 sources in total on 8 seperate printed circuit boards (PCBs). Four of the PCBs hold the current-dipole sources (3 sources per PCB), while the remaining four PCBs hold a single head position indicator (HPI) source each. 
+This design consists of 16 sources in total on 8 seperate printed circuit boards (PCBs). Four of the PCBs hold the equivalent current dipole (ECD) sources (3 sources per PCB), while the remaining four PCBs hold a single head position indicator (HPI) source each. 
 
 ## Contents
 - Overview
 - Part 1: Building the driver
-- Part 2: Phantom frame and custom PCBs
+- Part 2: Phantom frame and custom PCB Assembly
 - Part 3: Connecting the driver to the phantom PCBs
 - Part 4: Data collection and analysis
 - References
 
 ## Overview
 The phantom has two types of sources:
-- **Current dipoles:** Short, straight wire segments on the current-dipole PCBs. Current runs along one long edge of a narrow triangle, across the short edge (the wire segment), and back along the other long edge. The fields from the two long edges largely cancel because their currents are anti-parallel, leaving only the field from the short segment.
+- **ECD coils:** Short, straight wire segments on the ECD PCBs. Current runs along one long edge of a narrow triangle, across the short edge (the wire segment), and back along the other long edge. The fields from the two long edges largely cancel because their currents are anti-parallel, leaving only the field from the short segment.
 - **HPI coils:** Small loops on the HPI PCBs, modelled as magnetic dipoles. Localizing the four HPI coils gives the transform between the helmet and phantom coordinate frames. 
 
 | **PCB Type** | **Quantity** | **Sources**|
@@ -33,7 +33,7 @@ The phantom has two types of sources:
 
 The build has three main parts:
 1. **The driver:** An Arduino Uno R3 with three stacked Donders current-driver shields. Each shield holds one 8-channel DAC7578 module. The driver generates sinusoidal currents with characteristics that may be specified.
-2. **The phantom frame and PCBs:** A 3D printed frame that holds the current-dipole and HPI PCBs.
+2. **The phantom frame and PCBs:** A 3D printed frame that holds the ECD and HPI PCBs.
 3. **The wiring:** Twisted pairs of non-magnetic wire from each phantom PCB to a male-end ribbon cable connector, and a ribbon cable from the PCB wire to the driver.
 
 ## 1. Building the Driver
@@ -47,7 +47,7 @@ Use the [Donders contribution directory](https://github.com/tbardouille/MEG_bios
 | Donders Arduino current-driver PCB v1.1 | 3 | Confirm the revision printed on each PCB |
 | Adafruit DAC7578 8-channel breakout | 3 | One module per shield |
 | Shield components and stacking headers | As specified by the v1.1 design | Follow the design-specific parts list and schematic |
-| Phantom frame and current-dipole PCBs | As specified by the head design | Already assembled at the start of this work |
+| Phantom frame and ECD PCBs | As specified by the head design | Already assembled at the start of this work |
 | USB cable and computer | 1 each | Firmware upload and serial output |
 | Soldering equipment and inspection tools | As required | Include a multimeter for continuity checks |
 | Oscilloscope and suitable test load | As required | For checking output waveforms and current |
@@ -142,13 +142,11 @@ Each shield has an 8-conductor output cable. Grey is defined as the input/source
 
 **Add channel orientation and pin assignment map**
 
-## 2. Phantom Frame and Custom PCBs
+## 2. Phantom Frame and Custom PCB Assembly
 
 The phantom frame design files can be found here for 3D printing: https://github.com/tbardouille/MEG_biosignal_phantom/tree/main/Contributors/DalBiosignalLab/3dmodels
 
-The gerber files for the custom current-dipole and HPI PCBs can be found here for ordering: https://github.com/tbardouille/MEG_biosignal_phantom/tree/main/Contributors/Karolinska
-
-Once all parts are received, assemble to ensure accuracy in components.
+The gerber files for the custom ECD and HPI PCBs can be found here for ordering: https://github.com/tbardouille/MEG_biosignal_phantom/tree/main/Contributors/Karolinska
 
 ### 2.1 Phantom Frame Components
 
@@ -157,20 +155,30 @@ The 3D printable phantom frame comes with 5 components. These components include
 <img width="1113" height="682" alt="Screenshot 2026-12-01 at 9 49 23 AM" src="https://github.com/user-attachments/assets/5db38c5d-3e3c-4b1c-9450-c087f9c07e0e" />
 *Components of 3D printed phantom frame. One phantom frame body and four PCB mount holders.*
 
-The PCBs will arrive with connection edges that were necessary during fabrication. It is imperitive that these edges be filed smooth in order for all PCBs to fit in the phantom frame.
+The PCBs will arrive with connection edges that were necessary during fabrication. It is imperitive that these edges be filed smooth in order for all PCBs to fit in the phantom frame. This must be done for both the HPI and ECD PCBs.
 
 <img width="476" height="665" alt="Screenshot 2026-12-01 at 9 55 23 AM" src="https://github.com/user-attachments/assets/b1563a36-950d-4334-9b5a-8cdc361bf62f" />
 <img width="476" height="665" alt="Screenshot 2026-12-01 at 9 55 38 AM" src="https://github.com/user-attachments/assets/f24d81cf-2438-4eaf-9d16-f70acfa68d76" />
+*HPI coil PCB when received (left) and after filing the edges (right). Ensure that the file you use was not previously used on metal, as microscopic metal fragments can remain on the PCB.*
 
+Each ECD PCB takes two M4*20 bolts and each HPI PCB takes one M2*6 bolt. Ensure that the bolts you buy are made of nylon and come with nuts. 
 
+The full list of components for the phantom frame include:
+- 1 Phantom frame body
+- 4 Phantom frame ECD PCB mount holders
+- 4 ECD PCBs
+- 4 HPI PCBs
+- 8 M4*20 nylon bolts and nuts
+- 4 M2*6 nylon bolts and nuts
 
-Note that the edges of the PCBs will likely need to be filed down for a smooth edge and fit in the phantom frame.
+<img width="791" height="689" alt="Screenshot 2026-12-01 at 10 06 40 AM" src="https://github.com/user-attachments/assets/253d8883-af4d-47c0-a7d9-45d04f9954a0" />
+*All components necessary for phantom frame assembly.*
 
-
+## 2.2 Phantom Frame Assembly
 
 ## 3. Connecting the Drivers to the Phantom PCBs
 
-The Phantom v3 consists of eight custom PCBs, four current-dipole PCBS and four HPI PCBs. Each current-dipole PCB holds three current dipoles. Therefore, there are 16 total connections to be made between the driver and the phantom PCBs. 
+The Phantom v3 consists of eight custom PCBs, four ECD PCBS and four HPI PCBs. Each ECD PCB holds three current dipoles. Therefore, there are 16 total connections to be made between the driver and the phantom PCBs. 
 
 Thin 33 AWG wire is used for the phantom v3 PCB connections, where the wire was soldered directly to the pins of the male-end ribbon cable connector which connects the driver ribbon cable to the phantom PCB wire. The following steps provide details pertient to creating the required wiring and connections between the phantom PCBs and driver ribbon cable. 
 
