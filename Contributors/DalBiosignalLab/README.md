@@ -148,13 +148,25 @@ The phantom frame design files can be found here for 3D printing: https://github
 
 The gerber files for the custom current-dipole and HPI PCBs can be found here for ordering: https://github.com/tbardouille/MEG_biosignal_phantom/tree/main/Contributors/Karolinska
 
-Once all parts are received, assemble to ensure accuracy in components. Note that the edges of the PCBs will likely need to be filed down for a smooth edge and fit in the phantom frame.
+Once all parts are received, assemble to ensure accuracy in components.
 
-![Uploading Screenshot 2026-12-01 at 9.46.36 AM.png…]()
+### 2.1 Phantom Frame Components
+
+The 3D printable phantom frame comes with 5 components. These components include the body of the phantom frame as well as 4 PCB mount holders that keep the PCBs in place when installed in the frame body.
+
+<img width="1113" height="682" alt="Screenshot 2026-12-01 at 9 49 23 AM" src="https://github.com/user-attachments/assets/5db38c5d-3e3c-4b1c-9450-c087f9c07e0e" />
+*Components of 3D printed phantom frame. One phantom frame body and four PCB mount holders.*
+
+The PCBs will arrive with connection edges that were necessary during fabrication. It is imperitive that these edges be filed smooth in order for all PCBs to fit in the phantom frame.
+
+<img width="476" height="665" alt="Screenshot 2026-12-01 at 9 55 23 AM" src="https://github.com/user-attachments/assets/b1563a36-950d-4334-9b5a-8cdc361bf62f" />
+<img width="476" height="665" alt="Screenshot 2026-12-01 at 9 55 38 AM" src="https://github.com/user-attachments/assets/f24d81cf-2438-4eaf-9d16-f70acfa68d76" />
 
 
-<img width="296" height="510" alt="Screenshot 2026-09-29 at 1 12 35 PM" src="https://github.com/user-attachments/assets/2870f3c3-57f5-4823-8ed7-2152dd06af30" />
-*Current-dipole and HPI PCBs assembled inside the 3D printed frame.*
+
+Note that the edges of the PCBs will likely need to be filed down for a smooth edge and fit in the phantom frame.
+
+
 
 ## 3. Connecting the Drivers to the Phantom PCBs
 
