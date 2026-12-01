@@ -300,74 +300,29 @@ Repeat this entire process from the start of section 2.2.2 for the other three E
 
 #### 2.2.3 HPI PCB Wiring
 
+Now that all the ECD PCBs are installed, we can move on to installing the wires in the HPI PCBs.
 
+In this case, we follow similar steps as in section 2.2.2 for the ECD PCBs. However, here the wire ends must be inserted and soldered into the solder holes of the HPI PCBs. When it comes to twisting, follow the same steps as section 2.2.2 but in this case make the initial twist as close as possible to the PCB as we do not need to complete any traingle here. Then, during twisting, simply have the other person hold the whole phantom frame while you pull the wire taut. 
 
+<img width="726" height="696" alt="Screenshot 2026-12-01 at 1 06 41 PM" src="https://github.com/user-attachments/assets/f0bffb78-b19e-442f-8be0-f66a96bb0ac8" />
 
+*Wire soldered to HPI PCB.*
 
+The phantom frame is designed with grooves on the bottom. This is to house the twisted wire pairs attached to the HPI PCBs.
 
+<img width="485" height="479" alt="Screenshot 2026-12-01 at 1 08 11 PM" src="https://github.com/user-attachments/assets/280c848f-a2d9-41b6-8cb1-420edf9c09f1" />
 
+*Underside of phantom frame.*
 
+After twisting the wire attached to the HPI PCB, bend the wire down to the underside of the phantom frame and tape it into the groove corresponding to the middle HPI PCB mount. 
 
-## 3. Connecting the Drivers to the Phantom PCBs
+<img width="755" height="698" alt="Screenshot 2026-12-01 at 1 10 32 PM" src="https://github.com/user-attachments/assets/3bc1b032-39ec-48a6-b6e1-cb6ddc1b0f12" />
 
-The Phantom v3 consists of eight custom PCBs, four ECD PCBS and four HPI PCBs. Each ECD PCB holds three current dipoles. Therefore, there are 16 total connections to be made between the driver and the phantom PCBs. 
+*HPI PCB twisted wire taped into the underside groove of the phantom frame.*
 
-Thin 33 AWG wire is used for the phantom v3 PCB connections, where the wire was soldered directly to the pins of the male-end ribbon cable connector which connects the driver ribbon cable to the phantom PCB wire. The following steps provide details pertient to creating the required wiring and connections between the phantom PCBs and driver ribbon cable. 
+Repeat this process for the three remaining HPI PCBs.
 
-### 3.1 Materials and equipment
-- 33 AWG magnet wire
-- Masking tape and a pen for labelling wires
-- Power drill (for twisting wire)
-- Fine sandpaper or a blade (for removing wire insulation)
-- **Add other required parts**
-
-### 3.2 Soldering and twisting PCB wires (add pictures)
-Each source requires an outgoing and return wire of equal length. For this build, our junction box sits 2 m from the sensors and therefore each pair uses 4 m of wire. We found it is easier for construction to begin with soldering, then move to twisting each wire pair.
-
-Make sure to remove the current-dipole PCBs from the phantom frame for soldering and twisting. HPI PCBs can remain in the phantom frame for soldering and twisting.
-
-Make one wire for a source and solder it to the PCB:
-1. Measure and cut the wire from the spool.
-2. Fold the wire in half
-3. Remove the insulation from the last few millimetres of each wire end by scraping gently with fine sandpaper or a blade.
-4. Solder one end of the wire to the dipoles IN pad and the other to the dipoles OUT pad.
-    - Make sure to lay the end of the wire against the pad and ensure the wire aligns with the printed PCB wire.
-    - For the HPIs, insert and solder the wire in the open IN and OUT holes. 
-
-Complete the above steps for a single source and then continue with the steps below before moving to the next source.
-
-The outgoing and return wires of each source carry equal and opposite currents, so twisting them together makes their magnetic fields largely cancel which greatly reduces their contribution to the current dipole measurements. At this point, you should have a single long wire that is soldered to the IN port of a source at one end and to the OUT port at the opposite end. This means the PCB is at once of the wire while a loop is at the other end. The current-dipole sources require that the soldered junction wire completes the triangle created by the PCB wiring. Follow the steps below to ensure accurate twisting of the wire. The HPI PCBs do not require this and should be twisted as close to the PCB as possible.
-
-Twist the pair of wires soldered in the step above:
-1. If building alone, clamp a drill to the table so you can pull against it to make the wire taut while twisting. If building with others, have someone hold the drill, this method is much easier.
-2. Pinch the wire loop end in the drill chuck, tightening it so the drill holds the end of the wire. Make sure both halves are the same length and adjust if needed (this will present as slack on one wire while the other is taut). Also ensure that there are no twists in the wire between the drill and the PCB end.
-3. Manually twist the PCB end of the wire such that the position of the twist creates a point that completes the triangle on the PCB. This point will likely be at the very edge or off the surface of the PCB. If building with someone, have them pinch the twisted wire, tape may suffice if building alone but this is untested.
-4. Pull the wire taut from the drill end, not too hard as the wire can snap.
-5. Turn the drill on and ensure it is rotating in the same direction as the initial manual twist.
-6. Twist until the two wires and very finely twisted together. The wire can snap if twisted too far, the goal is to get as close to that point as possible without snapping the wire. Judgement on tightnes can be made by the size of the bumps on the wire, this may take several attempts to get right.
-7. Release the wire from the drill chuck. Be cautious, the wire will fly around and unravel slightly as it releases some stored tension. This is necessary to avoid damaging the wire through redistriubtion of the stored tension, but the tight twist should remain intact.
-8. Tape both ends of the wire to ensure the wire stays twisted and label with the corresponding source number on the loop end. Add the same label to the PCB with a small piece of tape and cut the wire loop to create two wire ends.
-    - Source tape labelling for the HPIs can be put on the phantom frame.
-    - Correct source labelling is important for connecting purposes in the next section.
-
-Repeat this process for each of the 16 sources, doing each PCB one at a time. Once a single PCB is complete, run the three twisted wire pairs through the hole in the centre of the phantom frame, resecure the PCB in place, and move on to the next PCB. Once the HPI PCB wires are twisted, cut, and labelled they should be folded under and taped into the grooves on the bottom of the phantom frame to meet the current-dipole wires coming out of the middle hole of the phantom frame. There should now be 16 twisted wires collected around the bottom of the phantom frame.
-
-### 3.3 Connecting the phantom PCBs to the junction board
-
-The junction board works to connect the twisted pair of wires for each source to the ribbon cable from the driver. The junction box must sit sufficiently far away from the sensors as to not create interference in the recorded signals. In our setup, the junction board sits at the entrance to our shield which is about 2 m from the sensors. 
-
-**(Add information such as parts used, source number to pin number, the connecting mechanism)**
-
-
-
-### 7. Connect the phantom and prepare for MEG use
-
-1. Disconnect power and check that the frame and current-dipole PCBs are secure.
-2. Check the completed cable against the documented output and return mapping.
-3. Connect the phantom and perform a bench check of each connected source using suitable electrical measurements.
-4. Confirm the startup, idle, and shutdown output behaviour of the selected firmware before placing the phantom in the MEG setup.
-5. Keep the driver electronics outside the magnetic shield. The previous phantom manual specifies placing the junction at least 1 m from the sensor array; use this as inherited setup guidance and confirm the cable routing and separation for the v3 experiment.
-
+You should now have 16 twisted wire pairs collected at the hole under the phantom frame.
 
 
 
