@@ -175,7 +175,8 @@ The full list of components for the phantom frame include:
 
 *All components necessary for phantom frame assembly.*
 
-## 2.2 PCB and Wire Installation
+### 2.2 PCB and Wire Installation
+#### 2.2.1 ECD PCB Installation
 
 The phantom frame body has four sets of three side mounts for the HPI PCBs.
 
@@ -202,6 +203,8 @@ An M2x6 nylon bolt can then be inserted into the hole of the HPI PCB and screwed
 *HPI PCB screwed in place in the phantom frame body side mount.*
 
 Repeat this process for the other three sets of side mounts.
+
+#### 2.2.2 ECD PCB Wiring and Installation
 
 The ECD PCBs must first be soldered with wire before installation into the phantom frame, as this makes the whole process much easier. 
 
@@ -237,9 +240,25 @@ Have one person pinch the manually twisted end of the wire on the edge of the PC
 
 *Looped wire end before inserting into drill chuck (top) and after installing into drill chuck (bottom).*
 
+Have one person continue to pinch the PCB end of the wire and hold it firmly. The other person with the drill will pull the wire taut (if one wire is slack while the other is taut then the lengths are uneven, remove from the drill chuck and pull both ends taut to create a new loop and reinsert into drill chuck). Begin to rotate the chuck in the same direction as the first manual twist. Continue twisting the wires together until they are tightly twisted together (this may take a couple attempts as you want the wires twisted together as much as possible without breaking). The tightness of the twist can be estimated by the size of the bumps on the twisted pair of wires. Use this to judge when to stop.
+
+<img width="793" height="605" alt="Screenshot 2026-12-01 at 11 32 38 AM" src="https://github.com/user-attachments/assets/571c36c9-3657-4924-afbc-7dc41b74e19f" />
+
+*Twisted wire pair held in place on the PCB with scotch tape*
+
+After fully twisting the wires together, make sure to remove the looped wire end from the chuck before relaxing the wires. If you relax the wires first, then the tension can be redistributed and ruin the wire which may force you to restart. Use caution when releasing the wire from the drill chuck, it will fly around due to built up tension. It will fly around momentarily, releasing the tension but keeping its twisted shape. You may then cut the looped end of the wire and tape it so that the wires do not become untwisted. Make sure to also label the wire and ECD with the same numbering so you know which wire end corresponds to which source. 
+
+<img width="425" height="469" alt="Screenshot 2026-12-01 at 11 40 56 AM" src="https://github.com/user-attachments/assets/ddb0dc11-a403-4841-a7d8-497902eeddd4" />
+
+*The looped end of source number 5 cut and labeled with tape.*
+
+Repeat this process for the other two sources on the same PCB.
 
 
 
+
+
+#### 2.2.3 HPI PCB Wiring
 
 ## 3. Connecting the Drivers to the Phantom PCBs
 
