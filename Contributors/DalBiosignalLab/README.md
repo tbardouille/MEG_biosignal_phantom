@@ -150,6 +150,9 @@ The gerber files for the custom current-dipole and HPI PCBs can be found here fo
 
 Once all parts are received, assemble to ensure accuracy in components. Note that the edges of the PCBs will likely need to be filed down for a smooth edge and fit in the phantom frame.
 
+![Uploading Screenshot 2026-12-01 at 9.46.36 AM.png…]()
+
+
 <img width="296" height="510" alt="Screenshot 2026-09-29 at 1 12 35 PM" src="https://github.com/user-attachments/assets/2870f3c3-57f5-4823-8ed7-2152dd06af30" />
 *Current-dipole and HPI PCBs assembled inside the 3D printed frame.*
 
