@@ -148,7 +148,7 @@ The phantom frame design files can be found here for 3D printing: https://github
 
 The gerber files for the custom ECD and HPI PCBs can be found here for ordering: https://github.com/tbardouille/MEG_biosignal_phantom/tree/main/Contributors/Karolinska
 
-### 2.1 Phantom Frame Components
+### 2.1 Phantom Components
 
 The 3D printable phantom frame comes with 5 components. These components include the body of the phantom frame as well as 4 PCB mount holders that keep the PCBs in place when installed in the frame body.
 
@@ -177,7 +177,7 @@ The full list of components for the phantom frame include:
 
 *All components necessary for phantom frame assembly.*
 
-## 2.2 HPI PCB Assembly
+## 2.2 PCB and Wire Installation
 
 The phantom frame body has four sets of three side mounts for the HPI PCBs.
 
@@ -202,6 +202,28 @@ An M2x6 nylon bolt can then be inserted into the hole of the HPI PCB and screwed
 <img width="511" height="529" alt="Screenshot 2026-12-01 at 10 24 10 AM" src="https://github.com/user-attachments/assets/01d09ae6-b687-48f8-8948-8217db2798c1" />
 
 *HPI PCB screwed in place in the phantom frame body side mount.*
+
+Repeat this process for the other three sets of side mounts.
+
+The ECD PCBs must first be soldered with wire before installation into the phantom frame, as this makes the whole process much easier. 
+
+Each source (HPI or ECD) requires wire to be soldered to their soldering points. The length of the wire will depend on the specific lab setup. In our case, we have a roughly 2 m long cylindrical shield and therefore we need approxiamtely 2 m of wire going from the phantom to the opening of the shield to keep the metal components as far away from the sensors as possible. 
+
+To begin this process we measured out and cut approximately 4.3 m of 30 AWG wire for the first ECD source. Cut more wire than needed as you can trim the length after installation is complete if needed. Then bend the wire in half to have the two wire ends on one side and a wire loop on the other. This gives two wires (still connected) of approximately 2.15 m in length. You must then remove a few millimetres of wire insullation from both ends in preparation for soldering them to the ECD PCB. This can be done with a specific tool, a sharp blade, or sand paper.
+
+<img width="511" height="529" alt="Screenshot 2026-12-01 at 10 52 11 AM" src="https://github.com/user-attachments/assets/26073cf8-5645-4cf3-9ec7-dc2633b747c0" />
+
+*Blade used to remove the insullation from both ends of the ECD wire in preparation for soldering to the PCB.*
+
+Lay a single wire end on an ECD soldering point. Solder in place and repeat for the second soldering point.
+
+<img width="526" height="548" alt="Screenshot 2026-12-01 at 10 55 46 AM" src="https://github.com/user-attachments/assets/89058f06-935b-4da9-86d1-88bae849b5a7" />
+<img width="526" height="548" alt="Screenshot 2026-12-01 at 10 56 47 AM" src="https://github.com/user-attachments/assets/70a150ac-9aa0-43d2-a931-abb8848beee1" />
+
+*Wire end held over the ECD soldering point before soldering (left) and after both ends are soldered to the board (right).*
+
+
+
 
 ## 3. Connecting the Drivers to the Phantom PCBs
 
