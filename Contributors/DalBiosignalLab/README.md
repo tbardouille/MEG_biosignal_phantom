@@ -132,7 +132,7 @@ Where current is inferred from a voltage measurement across a known resistor, us
 
 ### 1.6 Prepare and document the phantom cable
 
-Each shield has an 8-conductor output cable. Grey is defined as the input/source while the coloured wire is defined as output/ground. The intended colour and electrical function are ambiguous and must be checked physically to ensure accurate connection.
+Each shield has an 8-conductor output ribbon cable. Grey is defined as the input/source while the coloured wire is defined as output/ground. The intended colour and electrical function are ambiguous and must be checked physically to ensure accurate connection.
 
 <img width="594" height="406" alt="cable-connected" src="https://github.com/user-attachments/assets/90e5f784-f2c8-4737-ba9d-95e033fa03a2" />
 
@@ -323,6 +323,19 @@ After twisting the wire attached to the HPI PCB, bend the wire down to the under
 Repeat this process for the three remaining HPI PCBs.
 
 You should now have 16 twisted wire pairs collected at the hole under the phantom frame.
+
+#### 2.2.4 Connecting the Phantom PCBs to the shields
+
+As mentioned in section 1.6, each shield has an 8-conductor output ribbon cable which provides input and ground for the PCB sources. At this point you should have 16 twisted wire pairs collected at the bottom hole of the phantom frame. In order to keep avoid tangling the wires, we placed the bundle of wires into a braided wire sleeve up until the wire labels.
+
+<img width="523" height="539" alt="Screenshot 2026-12-01 at 1 53 42 PM" src="https://github.com/user-attachments/assets/876655ac-148f-4047-b6ad-d3132ca4d5a4" />
+<img width="414" height="539" alt="Screenshot 2026-12-01 at 1 54 07 PM" src="https://github.com/user-attachments/assets/b9e9575d-46d6-43ca-a341-3b929a806f44" />
+
+*The bundle of 16 twisted wire pairs inside a braided wire sleeve.*
+
+
+
+
 
 
 
