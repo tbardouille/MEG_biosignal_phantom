@@ -326,14 +326,36 @@ You should now have 16 twisted wire pairs collected at the hole under the phanto
 
 #### 2.2.4 Connecting the Phantom PCBs to the shields
 
-As mentioned in section 1.6, each shield has an 8-conductor output ribbon cable which provides input and ground for the PCB sources. At this point you should have 16 twisted wire pairs collected at the bottom hole of the phantom frame. In order to keep avoid tangling the wires, we placed the bundle of wires into a braided wire sleeve up until the wire labels.
+As mentioned in section 1.6, each shield has an 8-conductor output ribbon cable which provides input and ground for the PCB sources. At this point you should have 16 twisted wire pairs collected at the bottom hole of the phantom frame. In avoid tangling the wires, we placed the bundle of wires into a braided wire sleeve up until the wire labels.
 
 <img width="523" height="539" alt="Screenshot 2026-12-01 at 1 53 42 PM" src="https://github.com/user-attachments/assets/876655ac-148f-4047-b6ad-d3132ca4d5a4" />
 <img width="414" height="539" alt="Screenshot 2026-12-01 at 1 54 07 PM" src="https://github.com/user-attachments/assets/b9e9575d-46d6-43ca-a341-3b929a806f44" />
 
 *The bundle of 16 twisted wire pairs inside a braided wire sleeve.*
 
+Given that each shield has 8 inputs, the 16 twisted wire bundles need to be split into two groups of 8. We did this and seperated the groups using small pieces of wire sleeve.
 
+<img width="448" height="473" alt="Screenshot 2026-12-02 at 10 23 45 AM" src="https://github.com/user-attachments/assets/53ea1671-3b2a-4f72-924e-c57a4199a898" />
+
+*Two groups of eight twisted wire pairs.*
+
+In order to connect the shield ribbon cable to the wires connected to the phantom PCBs, we soldered the PCB wires directly to the pins in a male-end ribbon cable connector. It is important to make note of the mapping between the PCB source wiring and input to the shield. This is a critical step to ensure we are controlling the correct source when we apply voltage via the shield to the PCBs. The ribbon cable can only insert into the male-end connector in one direction, so it important to know which pins correspond to which input from the shield.
+
+<img width="471" height="512" alt="Screenshot 2026-12-02 at 10 28 55 AM" src="https://github.com/user-attachments/assets/c1336792-3f65-4d83-8c82-ac62fd3c94b3" />
+
+*The first few steps of soldering the phantom PCB wires directly to the pins of a male-end ribbon cable connector.*
+
+Prior to soldering, make sure to cut the wires in each group to the same length by cutting the first few mm or cm from their tips. This makes soldering to the connector much easier. Additionally make sure to remove the wire insulation before soldering. We found it easiest to hold the wire bundle and connector in clips and then use tweezers to hold individual wires while soldering with the other hand.
+
+<img width="471" height="370" alt="Screenshot 2026-12-02 at 10 31 04 AM" src="https://github.com/user-attachments/assets/fa0ddf87-2529-48e2-8d01-20e7ecfece32" />
+
+*
+
+Repeat this process for the second bundle of 8 twisted wire pairs.
+
+Now that the wires are soldered to the connectors, the wire labels are no longer needed. They get in the way for future steps so we recommend cutting them off. Additionally, to provide strain relief on the soldering points, a hot glue gun was used to surround all the soldering joint with glue. Epoxy will also work and may provide better strain relief, however it takes at least an hour to cure and therefore a method of holding it in place would need to be developed. 
+
+<img width="475" height="438" alt="Screenshot 2026-12-02 at 10 34 21 AM" src="https://github.com/user-attachments/assets/aa9b91ca-dfc9-4f73-bd8d-12dc3903e7e2" />
 
 
 
