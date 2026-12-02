@@ -16,7 +16,8 @@ This design consists of 16 sources in total on 8 seperate printed circuit boards
 - Overview
 - Part 1: Building the driver
 - Part 2: Phantom frame and custom PCB Assembly
-- Part 3: Data collection and analysis
+- Part 3: Phantom Mount Build
+- Part 4: Data collection and analysis
 - References
 
 ## Overview
@@ -33,6 +34,8 @@ The phantom has two types of sources:
 The build has two main parts:
 1. **The driver:** An Arduino Uno R3 with three stacked Donders current-driver shields. Each shield holds one 8-channel DAC7578 module. The driver generates sinusoidal currents with characteristics that may be specified.
 2. **The phantom frame, PCBs, and wiring:** A 3D printed frame that holds the ECD and HPI PCBs are connected to the drivers via twisted pairs of non-magnetic wire. These wires connect each PCB source to a male-end ribbon cable connector which connects to the ribbon cable which is attached to the drivers.
+
+This guide also contains the steps taken to build a phantom mount specific for our MEG system and the method we followed for creating signals in the phantom, collecting the data, and analyzing the results.
 
 ## 1. Building the Driver
 ### 1.1 Design files and materials
@@ -349,15 +352,61 @@ Prior to soldering, make sure to cut the wires in each group to the same length 
 
 <img width="471" height="370" alt="Screenshot 2026-12-02 at 10 31 04 AM" src="https://github.com/user-attachments/assets/fa0ddf87-2529-48e2-8d01-20e7ecfece32" />
 
-*
+*Fully soldered ribbon cable connector to phantom PCB wires.*
 
 Repeat this process for the second bundle of 8 twisted wire pairs.
 
-Now that the wires are soldered to the connectors, the wire labels are no longer needed. They get in the way for future steps so we recommend cutting them off. Additionally, to provide strain relief on the soldering points, a hot glue gun was used to surround all the soldering joint with glue. Epoxy will also work and may provide better strain relief, however it takes at least an hour to cure and therefore a method of holding it in place would need to be developed. 
+Now that the wires are soldered to the connectors, the wire labels are no longer needed. They get in the way for future steps so we recommend cutting them off. Additionally, to provide strain relief on the soldering points, a hot glue gun was used to surround all the soldering joint with glue. Epoxy will also work and may provide better strain relief, however it takes at least an hour to cure and therefore a method of holding it in place would need to be developed. Make sure to label each connector with their corresponding sources as to not get mixed up after removing the wire labels.
 
 <img width="475" height="438" alt="Screenshot 2026-12-02 at 10 34 21 AM" src="https://github.com/user-attachments/assets/aa9b91ca-dfc9-4f73-bd8d-12dc3903e7e2" />
+<img width="475" height="513" alt="Screenshot 2026-12-02 at 10 38 43 AM" src="https://github.com/user-attachments/assets/8e0db9c7-5031-4b41-8c3e-5d6a2f75980c" />
 
+*Ribbon cable connector with wire labels removed and glue applied to soldering points for strain relief and similarly with source label applied.*
 
+Finally, to encase the soldering section from the environmental to further avoid breaking the connection we applied "Magic Wrap" tape which is a tape that connects to itself without any epoxy or sticky residue. 
+
+<img width="475" height="334" alt="Screenshot 2026-12-02 at 10 41 09 AM" src="https://github.com/user-attachments/assets/2abe76bf-fb09-4a4c-8d49-e1a3b407db5d" />
+<img width="394" height="563" alt="Screenshot 2026-12-02 at 10 41 31 AM" src="https://github.com/user-attachments/assets/669c0826-7a45-43d1-a0e3-8f964a2a5e99" />
+
+*Ribbon cable connectors wraped with tape to keep the solder joints and individual wires isolated.*
+
+The Phantom is now complete and ready to be connected to the shield. Now we must focus on the mount that will hold the phantom in the MEG system.
+
+## 3. Phantom Mount Build
+
+The following steps is the process we followed for building the phantom mount for our particular system. The mount is completely dependent on your system type, but I hope this section will provide some inspiration for your particular build. 
+
+Our MEG system consists of a cylindrical shield with a sliding bed for patient insertion. The sensors sit in a helmet-shaped sensor array at the far end of the bed, and therefore out mount must be able to hold the phantom in this helmet simialr to how a human head would rest in it.
+
+We constructed an "arm" out of PVC piping, then used epoxy to connect a PVC pipe cap to circularly cut piece of wood that will hold the phantom via velcro. This allows us to remove the phanton from the mount as needed. We also cut a hole in the back of the mount so that we could run the phantom wiring through it, out to the opening of the system. 
+
+<img width="519" height="513" alt="Screenshot 2026-12-02 at 10 52 50 AM" src="https://github.com/user-attachments/assets/95fee52f-ece6-428c-8194-69bad5d075d0" />
+*Phantom mount sitting on our MEG system's participant bed.*
+
+The velcro was placed in four locations that correspond to the flat locations on the underside of the phantom frame. We connected them by placing the two pieces of velcro (soft and rough together) on the phantom mount piece. Then we lined up the flat sections of the phantom frame with the sticky side of the velcro and pressed them together. This provides a strong fit for holding the phantom but also allows us to remove it if needed.
+
+<img width="519" height="428" alt="Screenshot 2026-12-02 at 10 55 53 AM" src="https://github.com/user-attachments/assets/459da2dc-3e4a-4e84-aa3b-9bb0836deda5" />
+*The phantom mount piece next to the phantom frame, showing the size comparison and location of the velcro on the mount and flat space on the phantom.*
+
+Now that the phantom is connected to the cap of the mounting system, the phantom wire can be run through the mount and the cap with the phantom attached can be friction fitted onto the mount body.
+
+<img width="529" height="453" alt="Screenshot 2026-12-02 at 10 57 53 AM" src="https://github.com/user-attachments/assets/5fb4de04-cdaf-4672-9163-fa2b15c70424" />
+<img width="529" height="407" alt="Screenshot 2026-12-02 at 10 58 27 AM" src="https://github.com/user-attachments/assets/e1069590-2645-4da7-85b8-d94b7382b065" />
+*Mount cap and phantom before and after being friction fitted to the mount body.*
+
+The system's bed has nylon bolts that hold the wooden bed to the frame underneath, we stilized the bolt holes in the bed to hold the phantom mount using a long board to hold the mount body and nylong bolts to hold it to the bed.
+
+<img width="529" height="641" alt="Screenshot 2026-12-02 at 11 00 02 AM" src="https://github.com/user-attachments/assets/0c661c37-2964-4578-a751-8164c5a2f146" />
+*Phantom positioned in the helmet sensor array with the mount attached to the system bed.*
+
+After pushing the bed all the way in, the phantom wires reach all the way to the end of the bed at the opening where we tape it down and connect it to the shield ribbon cables.
+
+<img width="529" height="678" alt="Screenshot 2026-12-02 at 11 01 38 AM" src="https://github.com/user-attachments/assets/93e1af91-8ef5-4f7d-8bbe-6920ebefaf62" />
+*Phantom inside the MEG system with source wires reaching the opening connected to the shield ribbon cable.*
+
+We are now ready to send signals to the phantom sources and measure them via OPM sensors placed in specific slots in the helmet sensor array.
+
+## 4. Data Collection and Analysis
 
 
 
