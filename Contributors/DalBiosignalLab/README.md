@@ -381,27 +381,32 @@ Our MEG system consists of a cylindrical shield with a sliding bed for patient i
 We constructed an "arm" out of PVC piping, then used epoxy to connect a PVC pipe cap to circularly cut piece of wood that will hold the phantom via velcro. This allows us to remove the phanton from the mount as needed. We also cut a hole in the back of the mount so that we could run the phantom wiring through it, out to the opening of the system. 
 
 <img width="519" height="513" alt="Screenshot 2026-12-02 at 10 52 50 AM" src="https://github.com/user-attachments/assets/95fee52f-ece6-428c-8194-69bad5d075d0" />
+
 *Phantom mount sitting on our MEG system's participant bed.*
 
 The velcro was placed in four locations that correspond to the flat locations on the underside of the phantom frame. We connected them by placing the two pieces of velcro (soft and rough together) on the phantom mount piece. Then we lined up the flat sections of the phantom frame with the sticky side of the velcro and pressed them together. This provides a strong fit for holding the phantom but also allows us to remove it if needed.
 
 <img width="519" height="428" alt="Screenshot 2026-12-02 at 10 55 53 AM" src="https://github.com/user-attachments/assets/459da2dc-3e4a-4e84-aa3b-9bb0836deda5" />
+
 *The phantom mount piece next to the phantom frame, showing the size comparison and location of the velcro on the mount and flat space on the phantom.*
 
 Now that the phantom is connected to the cap of the mounting system, the phantom wire can be run through the mount and the cap with the phantom attached can be friction fitted onto the mount body.
 
 <img width="529" height="453" alt="Screenshot 2026-12-02 at 10 57 53 AM" src="https://github.com/user-attachments/assets/5fb4de04-cdaf-4672-9163-fa2b15c70424" />
 <img width="529" height="407" alt="Screenshot 2026-12-02 at 10 58 27 AM" src="https://github.com/user-attachments/assets/e1069590-2645-4da7-85b8-d94b7382b065" />
+
 *Mount cap and phantom before and after being friction fitted to the mount body.*
 
 The system's bed has nylon bolts that hold the wooden bed to the frame underneath, we stilized the bolt holes in the bed to hold the phantom mount using a long board to hold the mount body and nylong bolts to hold it to the bed.
 
 <img width="529" height="641" alt="Screenshot 2026-12-02 at 11 00 02 AM" src="https://github.com/user-attachments/assets/0c661c37-2964-4578-a751-8164c5a2f146" />
+
 *Phantom positioned in the helmet sensor array with the mount attached to the system bed.*
 
 After pushing the bed all the way in, the phantom wires reach all the way to the end of the bed at the opening where we tape it down and connect it to the shield ribbon cables.
 
 <img width="529" height="678" alt="Screenshot 2026-12-02 at 11 01 38 AM" src="https://github.com/user-attachments/assets/93e1af91-8ef5-4f7d-8bbe-6920ebefaf62" />
+
 *Phantom inside the MEG system with source wires reaching the opening connected to the shield ribbon cable.*
 
 We are now ready to send signals to the phantom sources and measure them via OPM sensors placed in specific slots in the helmet sensor array.
